@@ -1,16 +1,20 @@
-# Accounting-First Inventory & Accounting ERP
+# Inventory + Accounting ERP
 
-> **Learning priority 1:** understand accounting through examples and manual practice.  
-> **Priority 2:** build a reliable accounting product with **ASP.NET Core Web API + React**.  
-> **Priority 3:** investigate AI only after a real accounting/business workflow exists and its pain points are understood.
+Build a system for *Sri Sai Office Supplies*, a fictional Indian trading business, that answers two questions about every purchase and sale. **What moved in the warehouse? What changed in the books?**
 
-**Status:** educational, incremental product under development; not production-ready accounting/tax software. This repository starts from an empty baseline. The project name is aspirational: "Agentic" does **not** mean AI is a prerequisite.
+Buy 10 notebooks at ₹40 each and deliver 3 on credit at ₹60 each. The warehouse has 7 left, valued at ₹280. The customer owes ₹180 and gross profit is ₹60. Collecting the payment changes Bank and Receivables while stock and profit stay the same.
 
-## Why we are building this
+| Inventory | Accounting | Shared check |
+| --- | --- | --- |
+| Receive goods | Record the purchase and payment or payable | Receipt cost matches the increase in Inventory |
+| Deliver goods | Recognise revenue and cost of goods sold | Stock issued at cost matches the credit to Inventory |
+| Count and value stock | Review the Inventory account | Explain any difference by business event |
 
-Learn accounting like an accountant; practise transactions in Excel; observe TallyPrime, ERPNext and Zoho Books; turn each concept into a **tiny, testable GitHub issue**; revise C#/.NET APIs and React while implementing; then evaluate if automation or AI adds value. **No time pressure and no AI-first deadlines.**
+**Status** — Educational project in development. The examples and architecture describe planned behaviour. Keep real accounting and tax decisions with qualified professionals. All exercises use fictional INR data. AI is optional and comes after the core workflows.
 
-**Initial business case:** a fictional Indian trading business, *Sri Sai Office Supplies*, with INR books. India/GST-specific examples are **learning scenarios**, not filing guidance. Validate real compliance against current official guidance and a qualified CA.
+## Learning goals
+
+Work through each business event on paper or in Excel, compare it with an established product, then build a small tested change. Practise SQL directly alongside C#, ASP.NET Core and React. Change one assumption and explain which results should stay the same.
 
 ## Start here — the learning loop
 
@@ -18,16 +22,49 @@ For every issue:
 1. **Learn** a single accounting rule or business term.
 2. **Practise manually** using 3–5 transactions in paper/Excel; keep the expected result.
 3. **Research** how a mature product handles the same concept.
-4. **Implement** the smallest usable slice in ASP.NET Core + React (or a documentation/console-only exercise when appropriate).
+4. **Implement** the smallest usable slice in SQL, ASP.NET Core or React (or a documentation/console-only exercise when appropriate).
 5. **Test** normal, boundary and invalid cases; no floating-point currency arithmetic.
-6. **Reflect:** explain the accounting rule, endpoint/component learned and screenshots/sample requests in the PR.
+6. **Reflect:** explain the accounting rule, query, endpoint or component learned and screenshots/sample requests in the PR.
 7. **Close the issue** after merging and record learning evidence. Move to the next issue only when comfortable.
 
-Issue size target: one small learning outcome, one API or React component, 1–3 focused tests; split anything larger. Do not build a full module in one issue.
+Issue size target: one small learning outcome, one diagram, SQL exercise, API or React component, 1–3 focused tests; split anything larger. Do not build a full module in one issue.
 
 ## First issues
 
 See [GitHub Issues](../../issues) for the current work queue; start with the **lowest-numbered open issue**. Each issue contains a concept to learn, small practical exercise, implementation steps, acceptance criteria, and PR evidence. Future issues should be created **just in time**, not all at once.
+
+## SQL and database architecture
+
+Start with the [accounting equation](../../issues/1). After the initial API and React exercises, [work out the notebook sale by hand](../../issues/11). Then tackle one SQL issue at a time. Use a disposable PostgreSQL database and keep exercise scripts separate from future EF Core migrations.
+
+### Proposed schema
+
+| Schema | Tables | Responsibility |
+| --- | --- | --- |
+| `core` | `company` | Identify the business that owns each record |
+| `inventory` | `item`, `stock_movement` | Record receipts and issues using signed quantities and unit cost |
+| `accounting` | `account`, `journal_entry`, `journal_line` | Group debit and credit lines by business event |
+
+One ASP.NET Core application coordinates both modules in one PostgreSQL database. A sale writes stock movements and a balanced journal in a single transaction. A failed write rolls back both. A unique journal key on `(company_id, event_ref)` guards against posting the same sale twice.
+
+- **Ownership** — Include the company in foreign keys to prevent cross-company references.
+- **Valuation** — For this single-cost exercise, sum signed quantity × unit cost. Use exact decimals for money. Later exercises can introduce multiple purchase costs.
+- **Reconciliation** — Aggregate each ledger by company and event before joining. Compare stock value changes with debits less credits on the Inventory account. Flag missing events on either side.
+
+### SQL issues in learning order
+
+| Issue | Exercise |
+| --- | --- |
+| [#12](https://github.com/durgarao3d6/Agentic_Inventory_Accounting_ERP/issues/12) | Map the business events to a relational schema |
+| [#13](https://github.com/durgarao3d6/Agentic_Inventory_Accounting_ERP/issues/13) | Create company and item tables with constraints |
+| [#14](https://github.com/durgarao3d6/Agentic_Inventory_Accounting_ERP/issues/14) | Record signed stock movements and practise joins |
+| [#15](https://github.com/durgarao3d6/Agentic_Inventory_Accounting_ERP/issues/15) | Model journal headers and debit or credit lines |
+| [#16](https://github.com/durgarao3d6/Agentic_Inventory_Accounting_ERP/issues/16) | Reconcile the stock ledger with the inventory account |
+| [#17](https://github.com/durgarao3d6/Agentic_Inventory_Accounting_ERP/issues/17) | Post one sale atomically and handle a retry |
+| [#18](https://github.com/durgarao3d6/Agentic_Inventory_Accounting_ERP/issues/18) | Calculate running stock and as-of balances |
+| [#19](https://github.com/durgarao3d6/Agentic_Inventory_Accounting_ERP/issues/19) | Measure an index for item history and document the trade-off |
+
+Bring the predicted result, actual result and one design decision to each PR. Return to the product roadmap after the exercises.
 
 ## Product scope & feature roadmap (milestones, NOT deadlines)
 
@@ -60,7 +97,7 @@ See [GitHub Issues](../../issues) for the current work queue; start with the **l
 - **Frontend:** React + TypeScript + Vite; small accessible components, API client, forms, tables and loading/error states.
 - **Persistence (later):** PostgreSQL + EF Core migrations; an in-memory data store is fine for initial exercises, but never mistake it for production persistence.
 - **Tests:** xUnit for backend; React Testing Library + Vitest for frontend; add integration tests when persistence arrives.
-- **Architecture:** modular monolith with one transactional accounting database; avoid premature microservices.
+- **Architecture:** modular monolith with one transactional inventory and accounting database; avoid premature microservices.
 - **Financial invariants:** balanced postings, decimal currency amounts, company isolation, period controls, no posting to group accounts, draft vs posted distinction, immutable audit/history, safe reversals, idempotent API operations.
 - **AI rule:** no model output ever bypasses deterministic validation, permissions or human approval for financial postings.
 
