@@ -1,0 +1,76 @@
+:root {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.5;
+  color: #1f2937;
+  background-color: #f6f7fb;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+h1 {
+  margin-bottom: 0.25rem;
+}
+
+.card {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background: #ffffff;
+  border: 1px solid #d7dce5;
+  border-radius: 8px;
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+.equation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.equation-item {
+  padding: 0.75rem;
+  background: #f9fafb;
+  border-radius: 6px;
+}
+
+.equation-item dt {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.equation-item dd {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.status {
+  margin: 0.75rem 0 0;
+  font-weight: 600;
+}
+
+.status-balanced {
+  color: #166534;
+}
+
+.status-unbalanced {
+  color: #b91c1c;
+}
+
+.status-loading {
+  color: #374151;
+}
+
+.status-error {
+  color: #b91c1c;
+}
