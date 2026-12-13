@@ -64,7 +64,7 @@ One ASP.NET Core application coordinates both modules in one PostgreSQL database
 | [#18](https://github.com/durgarao3d6/Agentic_Inventory_Accounting_ERP/issues/18) | Calculate running stock and as-of balances |
 | [#19](https://github.com/durgarao3d6/Agentic_Inventory_Accounting_ERP/issues/19) | Measure an index for item history and document the trade-off |
 
-Bring the predicted result, actual result and one design decision to each PR. Return to the product roadmap after the exercises.
+Bring the predicted result, actual result and one design decision to each PR. After #19, optionally read [The sale succeeded. The invoice PDF failed. What now?](docs/sale-and-invoice-retries.md) for [#20](../../issues/20), then return to the product roadmap.
 
 ## Product scope & feature roadmap (milestones, NOT deadlines)
 
