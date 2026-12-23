@@ -1,6 +1,6 @@
-# Accounting learning syllabus — no deadlines
+# Accounting learning syllabus — prerequisites and Days 1–10
 
-Learn, explain without notes, manually journal an example, then implement. Never race through stages.
+Learn, explain without notes, manually journal an example, then implement. Never race through stages. Use [preflight](roadmap/preflight.md) to preserve the existing learning/SQL issues, and the [60-session roadmap](roadmap/README.md) for cumulative implementation. The early notebook example and the R1 accounting fixture are separate.
 
 | Sequence | Concept | Manual exercise | App connection |
 | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ Learn, explain without notes, manually journal an example, then implement. Never
 | 10 | Purchase and sale lifecycle | Trace one document chain | Orders/invoices |
 | 11 | Inventory | Track quantity, COGS, valuation | Stock ledger |
 | 12 | Bank reconciliation | Compare books vs statement | Reconciliation |
-| 13 | GST/TDS | Study official guidance; simplified examples | Rule tables |
+| Later (outside 60 sessions) | GST/TDS | Study official guidance with qualified review | Future validated rule tables |
 | 14 | Closing and reporting | Draw P&L / balance sheet | Reports |
 
 ## First worked examples (ignore GST until taught)
@@ -38,3 +38,7 @@ Learn, explain without notes, manually journal an example, then implement. Never
 - ERPNext: https://docs.frappe.io/erpnext
 - ICAI Board of Studies: https://boslive.icai.org/
 - Use your own legally available Excel practice workbook; avoid real customer/financial data in the repository.
+
+## Cumulative practice sequence
+
+Days 1–10 of the [core ERP phase](roadmap/01-core-erp.md) establish validated inventory movement/reservation, orders, journals, receipt-to-bill GRNI, FIFO dispatch/invoicing, payments, returns, reports and reconciliation. Verify the independent [R1 fixture](roadmap/fixtures.md) before predictive or agent work. No tax/FX or production reporting compliance is asserted by this exercise.

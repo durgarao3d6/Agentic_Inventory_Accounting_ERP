@@ -1,30 +1,32 @@
 # Product vision and boundaries
 
-## User and priorities
-1. **Learn accounting deeply**: terminology, business events, journal effects, controls, reconciliation.
-2. **Build software**: demonstrate those concepts with ASP.NET Core APIs and a React UI, incrementally.
-3. **Consider AI only when appropriate**: document opportunities; do not build it just because the repository is named Agentic.
+Build one inventory and accounting application for a fictional Indian trading business, Sri Sai Office Supplies. The learning product combines the business capabilities of inventory management and bookkeeping: warehouse employees and sales staff manage stock and documents, buyers manage purchasing, accountants handle receivables/payables and financial reports, owners investigate business exceptions.
 
-## Initial persona
-An Indian trading business accountant managing sales, purchases, bank, stock and books; developer is an accounting learner. Fictional company: Sri Sai Office Supplies.
+## Priorities
 
-## Problem statement
-Understand the end-to-end flow from business document -> accounting impact -> ledger -> reports. Build traceable and testable workflows rather than a collection of disconnected UI screens.
+1. Learn accounting deeply: terminology, business events, journal effects, controls, reconciliation; preserve the existing micro-issues.
+2. Deliver one functional application using .NET API, React UI and PostgreSQL. Each feature must work without AI.
+3. Add predictive ML, deep learning and mathematical optimization when the problem and evaluation support them.
+4. Integrate LLM/RAG for language-heavy work. Use bounded agents only for variable multi-step investigations where a fixed workflow is insufficient.
+5. Evaluate correctness, cost, security and maintainability before retaining additional complexity.
 
-## North-star constraints
-- Works accurately without AI; no hardcoded tax advice.
-- Correct debit/credit and GL posting are more important than UI polish.
-- Human-readable examples, test data, expected results and accessible UI.
-- Single-company training first, multi-company boundaries designed carefully later.
-- Treat production tax filings, security and compliance as later validated requirements.
+## In-scope cumulative product
 
-## Scope decisions
-**Initially in:** accounting equation, account types, company, chart of accounts, journal, ledger and trial balance.
-**Later:** AP/AR, purchases/sales, inventory, bank reconciliation, GST/TDS, reporting, controls.
-**Not now:** AI agents/RAG, microservices, production government integrations, full manufacturing/payroll.
+| User | Workflow | Source of truth |
+| --- | --- | --- |
+| Salesperson | View stock, prepare/confirm order, fulfill and invoice | Order state, inventory ledger, invoice |
+| Buyer | Review coverage, purchase recommendations, PO and receipts | Approved supplier terms, confirmed POs, stock movements |
+| Accountant | Match bills, receive/pay, credit notes, journals, trial balance, P&L, balance sheet, ageing, bank matching | Posted journal and allocated source documents |
+| Manager | Compare financial results, exceptions and planning scenarios; approve sandbox PO | Deterministic reports, verified recommendation, approval audit |
 
-## Research method
-For each module: theory -> spreadsheet example -> TallyPrime/ERPNext/Zoho Books observation -> BRD -> happy/unhappy path -> backend/API/UI -> independent tests. Record observations and citations/links, not proprietary source copies.
+The learning target is a reproducible end-to-end trading workflow, not Zoho/Tally feature parity or a production implementation. Company IDs and role boundaries are integral from the first persisted feature. All dates, parties, amounts and documents are synthetic; no customer records in Git.
 
-## Definition of a useful product requirement
-Actor, goal, accounting rule, minimal scope, sample transaction, API and UI behaviour, acceptance tests and explicit out-of-scope notes. Maintain decisions in docs/architecture.md.
+## Out of scope during the 60 sessions
+
+GST/TDS/TCS and statutory returns, tax/legal decisions, multi-currency, manufacturing, payroll, fixed-asset/depreciation schedules, POS integration, real payments or automatic supplier communication. These remain possible later expansion projects only after qualified accounting/security review and validation with real users.
+
+## Research and evaluation method
+
+Theory → independent manual example → observe established software → define requirement → simplest baseline → implement/measure → keep added intelligence only when justified. Study behaviour and workflows, not proprietary code, exact UI designs or paid course materials. Vendor claims are not guaranteed product results. See [market references](roadmap/references.md).
+
+[60-session plan](roadmap/README.md) · [AI decision register](ai-opportunities.md) · [Architecture](architecture.md)

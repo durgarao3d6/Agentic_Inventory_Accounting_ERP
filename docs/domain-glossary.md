@@ -25,4 +25,19 @@
 - No unapproved AI-generated postings.
 
 ## Assumptions
-Teaching examples omit GST, inventory COGS, depreciation and tax until those topics are understood. Real-world recognition and classification require context; always describe the assumption explicitly.
+First introductory teaching examples omit GST, inventory COGS, depreciation and tax. The cumulative R1 fixture includes FIFO COGS but excludes tax and depreciation. Real-world recognition and classification require context; always describe the assumption explicitly.
+
+## Integrated inventory/accounting vocabulary
+
+- **Stock movement:** source-linked receipt, issue, transfer or adjustment; separate reservation quantities from on-hand stock.
+- **Available:** on hand less reserved; confirmed inbound is not available now.
+- **GRNI:** goods received not invoiced; temporary liability in the simplified receipt/bill fixture, cleared by the matched bill.
+- **FIFO:** oldest eligible cost layer first in the exercise; sale price is not inventory cost.
+- **COGS:** cost of goods sold; source-linked inventory cost, distinct from revenue.
+- **Ageing:** remaining open AR/AP by due date as of a specified date.
+- **Reconciliation:** compare independent source totals by company/event and identify missing or inconsistent evidence.
+- **Plan scenario:** isolated hypothetical planning inputs; never combined with actual financial ledger values.
+- **Idempotency:** identical operation retries have one effect; conflicting payloads for a key are rejected.
+- **Proposal vs approval:** an agent suggests evidence-backed actions; a separate authorized human command validates current facts before a permitted mutation.
+
+[Shared fixtures](roadmap/fixtures.md) · [Core ERP assignments](roadmap/01-core-erp.md)
